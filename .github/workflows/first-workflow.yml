@@ -17,5 +17,7 @@ jobs:
         run: echo "this is first work flow"
       - name: Bye github
         run: echo "bye github"
+      - name: fail job by me
+        run: exit 1
       
   

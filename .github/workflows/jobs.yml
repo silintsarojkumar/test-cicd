@@ -9,6 +9,7 @@ name: Jobs Test
 
 jobs:
   validate-html:
+    if: ${{github.event.workflow_run.conclusion == 'success'}}
     runs-on: ubuntu-latest
 
     steps:
