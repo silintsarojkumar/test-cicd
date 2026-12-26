@@ -1,15 +1,30 @@
+
 name: second-workflows
 
-on: push
+'on':
+  push:
+  workflow_dispatch:
 
-jobs: 
-    hello-jobs:
-        runs-on: ubantu-latest
-        steps:
-            - name: 'welcome'
-              run: echo "it is in step by step"
-    bye-jobs:
-        runs-on: ubantu-latest
-        steps:
-            - name: "second setp"
-              run: npm install
+jobs:
+  hello-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome
+        run: echo "It is in step by step"
+
+  bye-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Build Project
+        run: npm run build
