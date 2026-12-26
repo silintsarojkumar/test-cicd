@@ -1,0 +1,42 @@
+
+name: Jobs Test
+
+'on': workflow_dispatch
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML
+        run: test -f index.html
+
+      - name: Check JavaScript
+        run: test -f script.js
+        
+      - name: Check JavaScript Code
+        run: node --check script.js
+
+      - name: Success Message
+        run: echo "All required files exist!"
+  validate-js:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML
+        run: test -f index.html
+
+      - name: Check JavaScript
+        run: test -f script.js
+        
+      - name: Check JavaScript Code
+        run: node --check script.js
+
+      - name: Success Message
+        run: echo "All required files exist!"
