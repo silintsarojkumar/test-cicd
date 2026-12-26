@@ -1,17 +1,23 @@
-name: Validate file
 
-on: push
+name: Validate Files
 
-jobs: 
-    validate-file:
-        runs-on: ubuntu-latest
+'on':
+  push:
+  workflow_dispatch:
 
-        steps:
-            - name: get-repo-code
-              uses: actions/checkout@v4
+jobs:
+  validate-file:
+    runs-on: ubuntu-latest
 
-            - name: validate html file
-              run: test -f index.html
-            
-            - name: validate js file
-              run: test -f scripts.js
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML
+        run: test -f index.html
+
+      - name: Check JavaScript
+        run: test -f script.js
+
+      - name: Success Message
+        run: echo "All required files exist!"
